@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodEase - Food Ordering App</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+      <div class="logo">
+            🍔 Food<span>Ease</span>
+      </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#food">Food</a>
+            <a href="#about">About</a>
+        </nav>
+        <div class="nav-actions">
+            <button id="themeBtn" class="icon-btn">
+                🌙
+            </button>
+
+            <button id="cartBtn" class="cart-btn">
+                🛒 Cart
+                <span id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="small-title">
+                🍴 Delicious food, delivered fast
+            </p>
+            <h1>
+                Your favourite food,
+                <span>delivered to you.</span>
+            </h1>
+            <p>
+                Discover delicious meals from your favourite restaurants
+                and order them from the comfort of your home.
+            </p>
+            <button class="primary-btn" onclick="scrollToFood()">
+                Order Now →
+            </button>
+        </div>
+        <div class="hero-image">
+            🍕
+        </div>
+    </section>
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <section class="search-section">
+        <div class="search-box">
+            <span>🔍</span>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for food...">
+        </div>
+    </section>
+
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <section class="section" id="categories">
+        <div class="section-heading">
+            <div>
+                <p class="small-title">Explore</p>
+
+                <h2>Food Categories</h2>
+            </div>
+        </div>
+        <div class="categories">
+            <button class="category active" data-category="All">
+                🍽️
+                <span>All</span>
+            </button>
+            <button class="category" data-category="Pizza">
+                🍕
+                <span>Pizza</span>
+            </button>
+            <button class="category" data-category="Burger">
+                🍔
+                <span>Burger</span>
+            </button>
+            <button class="category" data-category="Biryani">
+                🍛
+                <span>Biryani</span>
+            </button>
+            <button class="category" data-category="Dessert">
+                🍰
+                <span>Desserts</span>
+            </button>
+            <button class="category" data-category="Drinks">
+                🥤
+                <span>Drinks</span>
+            </button>
+        </div>
+    </section>
+
+
+    <!-- ================= FOOD SECTION ================= -->
+
+    <section class="section" id="food">
+        <div class="section-heading">
+            <div>
+                <p class="small-title">Our Menu</p>
+
+                <h2>Popular Food</h2>
+            </div>
+
+            <span id="foodResult">
+                Showing all food
+            </span>
+        </div>
+        <!-- JavaScript will insert food cards here -->
+
+        <div id="foodContainer" class="food-grid"></div>
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about" id="about">
+        <div>
+            <p class="small-title">
+                Why FoodEase?
+            </p>
+            <h2>
+                Simple. Fast. Delicious.
+            </h2>
+            <p>
+                FoodEase is a frontend food ordering application
+                designed to provide a simple and convenient food
+                ordering experience.
+            </p>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <span>⚡</span>
+                <h3>Fast Delivery</h3>
+                <p>Quick and convenient ordering.</p>
+            </div>
+            <div class="feature">
+                <span>🍴</span>
+                <h3>Quality Food</h3>
+                <p>Choose from delicious meals.</p>
+            </div>
+            <div class="feature">
+                <span>💳</span>
+                <h3>Easy Ordering</h3>
+                <p>Simple and user-friendly interface.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+        <h3>🍔 FoodEase</h3>
+        <p>
+            Your favourite food, delivered with love.
+        </p>
+        <p class="copyright">
+            © 2026 FoodEase. Frontend Project.
+        </p>
+    </footer>
+
+
+    <!-- ================= CART SIDEBAR ================= -->
+
+    <div id="overlay" class="overlay"></div>
+    <aside id="cartPanel" class="cart-panel">
+        <div class="cart-header">
+            <h2>Your Cart 🛒</h2>
+            <button id="closeCart" class="close-btn">
+                ×
+            </button>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <p class="empty-cart">
+                Your cart is empty.
+            </p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total</span>
+                <strong id="cartTotal">
+                    ₹0
+                </strong>
+            </div>
+            <button id="checkoutBtn" class="checkout-btn">
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+
+    <!-- ================= CHECKOUT MODAL ================= -->
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <button id="closeModal" class="close-btn">
+                ×
+            </button>
+            <h2>Complete Your Order 🍔</h2>
+            <p>
+                Enter your details to place the order.
+            </p>
+            <form id="checkoutForm">
+                <label>
+                    Name
+                </label>
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your name"
+                    required>                
+                <label>
+                    Address
+                </label>
+                <textarea
+                    id="customerAddress"
+                    placeholder="Enter delivery address"
+                    required
+                ></textarea>
+                <label>
+                    Payment Method
+                </label>
+                <select id="paymentMethod">
+                    <option value="Cash">
+                        Cash on Delivery
+                    </option>
+                    <option value="UPI">
+                        UPI
+                    </option>
+                    <option value="Card">
+                        Credit / Debit Card
+                    </option>
+                </select>
+                <button type="submit" class="checkout-btn">
+                    Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+</body>
+</html>
